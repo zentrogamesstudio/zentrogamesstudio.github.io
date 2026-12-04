@@ -74,20 +74,7 @@ update();
 
 /* ---------- 4. nav: sliding marker under the current page ---------- */
 var links=nav?$$('a',nav):[],mark=null,cur=null,hov=null;
-/* mobile menu button: opens the main menu as a panel under the header */
-if(nav&&top){
-  var nb=d.createElement('button');nb.type='button';nb.className='nav-btn';nb.setAttribute('aria-expanded','false');
-  nav.id=nav.id||'mainnav';nb.setAttribute('aria-controls',nav.id);nb.innerHTML='<i></i><i></i><i></i>';
-  var nbl=function(){nb.setAttribute('aria-label',nav.getAttribute('aria-label')||'Menu')};nbl();d.addEventListener('zg:lang',nbl);
-  top.appendChild(nb);
-  var nset=function(o){top.classList.toggle('open',o);nb.setAttribute('aria-expanded',o?'true':'false')};
-  nb.addEventListener('click',function(e){e.stopPropagation();nset(!top.classList.contains('open'))});
-  nav.addEventListener('click',function(e){if(e.target.closest('a'))nset(false)});
-  d.addEventListener('click',function(e){if(top.classList.contains('open')&&!top.contains(e.target))nset(false)});
-  d.addEventListener('keydown',function(e){if(e.key==='Escape'&&top.classList.contains('open')){nset(false);nb.focus()}});
-  win.addEventListener('resize',function(){if(win.innerWidth>820)nset(false)});
-  win.addEventListener('scroll',function(){if(top.classList.contains('open'))nset(false)},{passive:true});
-}
+
 if(nav&&links.length){
   mark=d.createElement('i');mark.className='mark';mark.setAttribute('aria-hidden','true');nav.appendChild(mark);
   cur=links.filter(function(l){return l.getAttribute('aria-current')==='page'})[0]||null;
